@@ -1,0 +1,7 @@
+<header>
+  <h1>EquipIT</h1>
+</header>
+<main>
+  <app-equipment-table [equipment]="equipment()" (returnItem)="returnItem($event)" />
+  <app-borrow-form [equipment]="equipment()" (borrow)="borrow($event)" />
+</main>

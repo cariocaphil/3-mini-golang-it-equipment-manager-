@@ -1,0 +1,38 @@
+.table {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+td button {
+  padding: 0.2rem 0.6rem;
+}
+
+.available {
+  color: var(--available);
+}
+
+.borrowed {
+  color: var(--borrowed);
+}
+
+.empty {
+  color: var(--muted);
+}
