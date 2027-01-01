@@ -1,0 +1,45 @@
+<section>
+  <h2>Inventaire</h2>
+  <div class="table">
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Catégorie</th>
+          <th>Disponibilité</th>
+          <th>Emprunteur</th>
+          <th>Date d'emprunt</th>
+          <th>Date du dernier retour</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (equipment().length === 0) {
+          <tr>
+            <td class="empty" colspan="7">Aucun matériel dans l'inventaire.</td>
+          </tr>
+        } @else {
+          @for (item of equipment(); track item.id) {
+            <tr>
+              <td>{{ item.name }}</td>
+              <td>{{ item.category }}</td>
+              <td>
+                <span [class.available]="item.available" [class.borrowed]="!item.available">
+                  {{ item.available ? 'Disponible' : 'Emprunté' }}
+                </span>
+              </td>
+              <td>{{ borrowerName(item) }}</td>
+              <td>{{ formatDate(item.borrowedAt) }}</td>
+              <td>{{ formatDate(item.lastReturnedAt) }}</td>
+              <td>
+                @if (!item.available) {
+                  <button type="button" (click)="returnItem.emit(item.id)">Retourner</button>
+                }
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

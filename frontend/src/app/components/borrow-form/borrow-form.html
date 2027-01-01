@@ -1,0 +1,23 @@
+<section>
+  <h2>Emprunter un matériel</h2>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label>
+      <span>Matériel</span>
+      <select formControlName="equipmentId">
+        <option [ngValue]="0" disabled>Choisir un matériel</option>
+        @for (item of availableEquipment(); track item.id) {
+          <option [ngValue]="item.id">{{ item.name }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      <span>Prénom</span>
+      <input formControlName="firstName" required />
+    </label>
+    <label>
+      <span>Nom</span>
+      <input formControlName="lastName" required />
+    </label>
+    <button type="submit" [disabled]="availableEquipment().length === 0">Emprunter</button>
+  </form>
+</section>
